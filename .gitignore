@@ -1,0 +1,25 @@
+# Compiled output
+build/
+
+# LaTeX auxiliary files (if generated at root level)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# Editor files
+.DS_Store
+*.swp
+*~

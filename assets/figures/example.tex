@@ -1,0 +1,14 @@
+\begin{tikzpicture}[
+    node distance=2cm,
+    state/.style={circle, draw, minimum size=0.8cm}
+  ]
+  \node[state] (0) {$0$};
+  \node[state] (1) [right of=0] {$1$};
+  \node[state] (2) [right of=1] {$2$};
+  \node[state] (3) [right of=2] {$3$};
+
+  \draw[->] (0) -- node[above]{\small$f$} (1);
+  \draw[->] (1) -- node[above]{\small$f$} (2);
+  \draw[->] (2) -- node[above]{\small$f$} (3);
+  \draw[->] (3) to[bend right=40] node[below]{\small$f$} (0);
+\end{tikzpicture}

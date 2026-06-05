@@ -1,0 +1,115 @@
+\documentclass{my_presentation}
+
+\input{preamble}
+\input{macros/all_macros.sty}
+
+\title{Your Presentation Title}
+\subtitle{An Optional Subtitle}
+\author{Your Name}
+\supervisor{Supervisor Name}
+\institute{Your University -- Your Program}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+% SECTION 1 — Introduction
+% ============================================================
+\section{Introduction}
+
+\begin{frame}{Context and motivation}
+  \begin{itemize}
+    \item<+-> First motivation point.
+    \bigskip
+    \item<+-> Second motivation point.
+    \bigskip
+    \item<+-> Third motivation point.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Objectives}
+  \begin{enumerate}
+    \item<+-> First objective.
+    \bigskip
+    \item<+-> Second objective.
+    \bigskip
+    \item<+-> Third objective.
+  \end{enumerate}
+\end{frame}
+
+% ============================================================
+% SECTION 2 — Formal Framework
+% ============================================================
+\section{Formal Framework}
+
+\subsection{Basic Notions}
+
+\begin{frame}{A key definition}
+  \input{assets/definitions/example}
+\end{frame}
+
+\begin{frame}{A useful lemma}
+  \input{assets/lemmas/example}
+
+  \pause
+  \begin{proof}[Sketch]
+    By direct construction from the definition above.
+  \end{proof}
+\end{frame}
+
+\subsection{Main Results}
+
+\begin{frame}{The main theorem}
+  \input{assets/theorems/example}
+
+  \pause
+  \begin{corollary}
+    An immediate consequence of the theorem. \cite{doe2024}
+  \end{corollary}
+\end{frame}
+
+\begin{frame}{An illustration}
+  \only<1>{
+    \input{assets/examples/example}
+  }
+  \only<2>{
+    \centering
+    \input{assets/figures/example}
+  }
+\end{frame}
+
+% ============================================================
+% SECTION 3 — Conclusion
+% ============================================================
+\section{Conclusion}
+
+\begin{frame}{Summary}
+  \begin{itemize}
+    \item We introduced \ldots
+    \bigskip
+    \item We proved \ldots
+    \bigskip
+    \item Future work: \ldots
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{References}
+  \printbibliography[heading=none]
+\end{frame}
+
+\begin{frame}[plain]
+  \centering
+  \vfill
+  {\Huge Thank you for your attention!}
+  \vfill
+\end{frame}
+
+% ============================================================
+% APPENDIX
+% ============================================================
+\appendix
+\input{appendices/additional}
+
+\end{document}

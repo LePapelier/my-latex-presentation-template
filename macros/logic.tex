@@ -1,0 +1,18 @@
+% --- Propositional logic ---
+\newcommand{\prop}{p}
+\newcommand{\props}{\mathrm{Prop}}
+\newcommand{\form}{\varphi}
+\NewDocumentCommand{\forms}{g}{%
+  \IfValueTF{#1}{\mathrm{Form}(#1)}{\mathrm{Form}}%
+}
+
+% --- Temporal logic (LTL) ---
+\newcommand{\always}{\mathbf{G}\,}
+\newcommand{\eventually}{\mathbf{F}\,}
+\newcommand{\ltlnext}{\mathbf{X}\,}
+\newcommand{\until}{\mathbin{\mathcal{U}}}
+
+% --- Modal / Dynamic logic ---
+\newcommand{\prog}{\rho}
+\newcommand{\boxp}[2]{[{#1}]\,{#2}}
+\newcommand{\diamp}[2]{\langle{#1}\rangle\,{#2}}

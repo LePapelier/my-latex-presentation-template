@@ -1,0 +1,81 @@
+% Encoding and fonts 
+\usepackage{scalerel}
+
+% Maths
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{stmaryrd}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{mathpartir}
+
+\usepackage{csquotes}
+\usepackage{biblatex}
+\addbibresource{references.bib}
+
+% For drawing diagrams and figures
+\usepackage{tikz}
+\usetikzlibrary{trees, shapes, arrows.meta, positioning, fit, shapes.geometric}
+
+% For managing figure insertion, size, caption and position
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage{float}
+
+\BeforeBeginEnvironment{definition}{\leavevmode}
+\BeforeBeginEnvironment{theorem}{\leavevmode}
+\BeforeBeginEnvironment{lemma}{\leavevmode}
+\BeforeBeginEnvironment{corollary}{\leavevmode}
+\BeforeBeginEnvironment{example}{\leavevmode}
+
+\newcounter{realframetotal}
+\makeatletter
+\BeforeBeginEnvironment{frame}{%
+  \ifbeamer@inappendix\else
+    \stepcounter{realframetotal}%
+  \fi
+}
+\AtEndDocument{%
+  \immediate\write\@auxout{\string\setcounter{realframetotal}{\the\c@realframetotal}}%
+}
+\renewcommand{\inserttotalframenumber}{\arabic{realframetotal}}
+\renewcommand<>{\appendix}{%
+  % record the number of frames before entering appendix
+  \setcounter{realframetotal}{\value{framenumber}}%
+  \beamer@inappendixtrue%
+  \only#1{%
+  \part[Appendix]{\appendixname}%
+  \beamer@appendixwrite%
+  \beamer@resetappendix%
+  }%
+  % Hide frame number in footline for appendix slides
+  \setbeamertemplate{footline}{
+    \leavevmode%
+    \hbox{%
+      \begin{beamercolorbox}[wd=.30\paperwidth,ht=2.5ex,dp=1ex,center]{author in head/foot}
+        \usebeamerfont{author in head/foot}\insertauthor
+      \end{beamercolorbox}%
+      \begin{beamercolorbox}[wd=.70\paperwidth,ht=2.5ex,dp=1ex,center]{section in head/foot}
+        \usebeamerfont{section in head/foot}\insertsection
+      \end{beamercolorbox}%
+    }%
+    \vskip0pt%
+  }
+  % Override \setcustomfootline so \AtBeginSection doesn't restore page numbers
+  \renewcommand{\setcustomfootline}{
+    \setbeamertemplate{footline}{
+      \leavevmode%
+      \hbox{%
+        \begin{beamercolorbox}[wd=.30\paperwidth,ht=2.5ex,dp=1ex,center]{author in head/foot}
+          \usebeamerfont{author in head/foot}\insertauthor
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.70\paperwidth,ht=2.5ex,dp=1ex,center]{section in head/foot}
+          \usebeamerfont{section in head/foot}\insertsection
+        \end{beamercolorbox}%
+      }%
+      \vskip0pt%
+    }
+  }
+}
+\makeatother
+
