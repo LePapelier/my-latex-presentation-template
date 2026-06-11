@@ -5,16 +5,20 @@
 
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
+\RequirePackage[french]{babel}
 \RequirePackage{lmodern}
 \RequirePackage{graphicx}
-\RequirePackage[dvipsnames]{xcolor}
+\RequirePackage{xcolor}
 \RequirePackage{tikz}
 \RequirePackage{calc}
-\usetikzlibrary{calc}
+\usetikzlibrary{calc,arrows.meta,positioning,shapes.geometric,patterns,fit}
+\usetikzlibrary{overlay-beamer-styles}
+\RequirePackage{pgfgantt}
 \RequirePackage{tabularx}
 \RequirePackage[skins,breakable]{tcolorbox}
 \RequirePackage[style=authoryear, maxcitenames=1, maxbibnames=99]{biblatex}
 \RequirePackage{etoolbox}
+\RequirePackage{xspace}
 
 \addbibresource{references.bib}
 
@@ -180,6 +184,13 @@
     coltitle=white,
     colbacktitle=currentsectioncolor!72!black
   },
+  proofbox/.style={
+    basebox,
+    colback=currentsectioncolor!8,
+    colframe=currentsectioncolor!50!black,
+    coltitle=black,
+    colbacktitle=currentsectioncolor!30
+  }
 }
 
 % Load amsthm after tcolorbox styles are defined
@@ -350,11 +361,11 @@
 
 \end{tikzpicture}
 
-\vspace{1.5cm}
+\vspace{0.9cm}
 
 \begin{flushleft}
 \hspace*{1.2cm}
-\begin{minipage}{8.5cm}
+\begin{minipage}{9cm}
 
 {\fontsize{28}{32}\selectfont\fontfamily{pag}\selectfont\bfseries\raggedleft
 \color{black!88}\inserttitle\par}
@@ -432,18 +443,13 @@
   \ifstrequal{\inserttheoremname}{Corollary}{%
     \begin{tcolorbox}[corollarybox,title=\inserttheoremname\if\relax\inserttheoremaddition\relax\else\ (\inserttheoremaddition)\fi]%
   }{%
+  \ifstrequal{\inserttheoremname}{Proof}{%
+    \begin{tcolorbox}[proofbox,title=\inserttheoremname\if\relax\inserttheoremaddition\relax\else\ (\inserttheoremaddition)\fi]%
+  }{%
     \begin{tcolorbox}[theorembox,title=\inserttheoremname\if\relax\inserttheoremaddition\relax\else\ (\inserttheoremaddition)\fi]%
-  }}%
+  }}}%
 }
 \setbeamertemplate{theorem end}
-{%
-  \end{tcolorbox}%
-}
-\setbeamertemplate{proof begin}
-{%
-  \begin{tcolorbox}[theorembox,title=\insertproofname]%
-}
-\setbeamertemplate{proof end}
 {%
   \end{tcolorbox}%
 }
